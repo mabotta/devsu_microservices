@@ -1,11 +1,17 @@
 # See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
 
+*.md
+
 # Compiled output
 /dist
 /tmp
 /out-tsc
 /bazel-out
 /doc
+/target/
+**/target/
+.env
+!.env.example
 
 # Node
 /node_modules
@@ -43,4 +49,3 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
-

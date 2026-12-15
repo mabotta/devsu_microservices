@@ -1,0 +1,49 @@
+spring:
+  application:
+    name: customers-service
+  datasource:
+    url: ${CUSTOMERS_DATABASE_URL:jdbc:postgresql://localhost:5432/customers}
+    username: ${CUSTOMERS_DATABASE_USERNAME:customers_user}
+    password: ${CUSTOMERS_DATABASE_PASSWORD:customers_local_password}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_schema: customer_data
+    open-in-view: false
+  flyway:
+    enabled: true
+    schemas: customer_data
+    default-schema: customer_data
+    create-schemas: true
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+      mandatory: true
+
+server:
+  port: ${CUSTOMERS_SERVICE_PORT:8081}
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+messaging:
+  customer-exchange: ${CUSTOMER_LIFECYCLE_EXCHANGE:customer.lifecycle}
+  customer-queue: ${CUSTOMER_LIFECYCLE_QUEUE:accounts.customer.lifecycle}
+  customer-dead-letter-exchange: ${CUSTOMER_LIFECYCLE_DLX:customer.lifecycle.dlx}
+  customer-dead-letter-queue: ${CUSTOMER_LIFECYCLE_DLQ:accounts.customer.lifecycle.dlq}
+  publisher-confirm-timeout-ms: ${PUBLISHER_CONFIRM_TIMEOUT_MS:5000}
+
+outbox:
+  poll-interval-ms: ${OUTBOX_POLL_INTERVAL_MS:1000}
+  batch-size: ${OUTBOX_BATCH_SIZE:50}
+  max-attempts: ${OUTBOX_MAX_ATTEMPTS:8}

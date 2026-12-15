@@ -1,0 +1,6 @@
+package com.devsu.customers.application.port;
+
+public interface PasswordHasher {
+
+    String hash(String rawPassword);
+}

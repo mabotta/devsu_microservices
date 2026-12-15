@@ -1,0 +1,86 @@
+package com.devsu.accounts.domain.model;
+
+import java.math.BigDecimal;
+import java.util.UUID;
+
+public class BankAccount {
+
+    private final UUID id;
+    private final String accountNumber;
+    private final UUID customerId;
+    private final BigDecimal initialBalance;
+    private BigDecimal currentBalance;
+    private AccountType accountType;
+    private AccountStatus status;
+
+    public BankAccount(
+            UUID id,
+            String accountNumber,
+            AccountType accountType,
+            BigDecimal initialBalance,
+            BigDecimal currentBalance,
+            AccountStatus status,
+            UUID customerId) {
+        if (id == null || customerId == null) {
+            throw new IllegalArgumentException("Account and customer IDs are required.");
+        }
+        if (accountNumber == null || !accountNumber.matches("[A-Za-z0-9-]{1,34}")) {
+            throw new IllegalArgumentException("Account number must contain 1 to 34 letters, digits or hyphens.");
+        }
+        validateMoney(initialBalance, "Initial balance");
+        validateMoney(currentBalance, "Current balance");
+        if (initialBalance.signum() < 0 || currentBalance.signum() < 0) {
+            throw new IllegalArgumentException("Account balances cannot be negative.");
+        }
+        if (accountType == null || status == null) {
+            throw new IllegalArgumentException("Account type and status are required.");
+        }
+        this.id = id;
+        this.accountNumber = accountNumber;
+        this.accountType = accountType;
+        this.initialBalance = initialBalance;
+        this.currentBalance = currentBalance;
+        this.status = status;
+        this.customerId = customerId;
+    }
+
+    public void updateType(AccountType accountType) {
+        if (accountType == null) {
+            throw new IllegalArgumentException("Account type is required.");
+        }
+        this.accountType = accountType;
+    }
+
+    public void changeStatus(AccountStatus status) {
+        if (status == null) {
+            throw new IllegalArgumentException("Account status is required.");
+        }
+        this.status = status;
+    }
+
+    public void applyAmount(BigDecimal amount) {
+        validateMoney(amount, "Transaction amount");
+        if (amount.signum() == 0) {
+            throw new IllegalArgumentException("Transaction amount cannot be zero.");
+        }
+        BigDecimal updatedBalance = currentBalance.add(amount);
+        if (updatedBalance.signum() < 0) {
+            throw new InsufficientFundsException();
+        }
+        currentBalance = updatedBalance;
+    }
+
+    private static void validateMoney(BigDecimal value, String fieldName) {
+        if (value == null || value.scale() > 2 || value.precision() > 19) {
+            throw new IllegalArgumentException(fieldName + " must have at most 2 decimal places and 19 digits.");
+        }
+    }
+
+    public UUID getId() { return id; }
+    public String getAccountNumber() { return accountNumber; }
+    public UUID getCustomerId() { return customerId; }
+    public BigDecimal getInitialBalance() { return initialBalance; }
+    public BigDecimal getCurrentBalance() { return currentBalance; }
+    public AccountType getAccountType() { return accountType; }
+    public AccountStatus getStatus() { return status; }
+}

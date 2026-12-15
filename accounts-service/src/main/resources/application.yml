@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: accounts-service
+  datasource:
+    url: ${ACCOUNTS_DATABASE_URL:jdbc:postgresql://localhost:5432/accounts}
+    username: ${ACCOUNTS_DATABASE_USERNAME:accounts_user}
+    password: ${ACCOUNTS_DATABASE_PASSWORD:accounts_local_password}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_schema: account_data
+    open-in-view: false
+  flyway:
+    enabled: true
+    schemas: account_data
+    default-schema: account_data
+    create-schemas: true
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+
+server:
+  port: ${ACCOUNTS_SERVICE_PORT:8082}
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+messaging:
+  customer-exchange: ${CUSTOMER_LIFECYCLE_EXCHANGE:customer.lifecycle}
+  customer-queue: ${CUSTOMER_LIFECYCLE_QUEUE:accounts.customer.lifecycle}
+  customer-dead-letter-exchange: ${CUSTOMER_LIFECYCLE_DLX:customer.lifecycle.dlx}
+  customer-dead-letter-queue: ${CUSTOMER_LIFECYCLE_DLQ:accounts.customer.lifecycle.dlq}

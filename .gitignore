@@ -11,7 +11,7 @@
 /doc
 /target/
 **/target/
-.env
+!.env
 !.env.example
 
 # Node

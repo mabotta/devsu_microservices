@@ -36,7 +36,8 @@ import java.time.Duration;
 class CustomerMessagingIntegrationTest {
 
     @Container
-    static final PostgreSQLContainer<?> POSTGRES = new PostgreSQLContainer<>("postgres:18.4");
+    static final PostgreSQLContainer<?> POSTGRES = new PostgreSQLContainer<>("postgres:18.4")
+            .withCommand("postgres", "-c", "timezone=UTC", "-c", "log_timezone=UTC");
 
     @Container
     static final RabbitMQContainer RABBIT = new RabbitMQContainer("rabbitmq:4-management-alpine")
@@ -70,6 +71,7 @@ class CustomerMessagingIntegrationTest {
 
     @Test
     void createsCustomerPersistsOutboxAndPublishesLifecycleEvent() {
+        assertThat(jdbcTemplate.queryForObject("SHOW TimeZone", String.class)).isEqualTo("UTC");
         String queueName = "integration.customer.events." + UUID.randomUUID();
         Queue queue = new Queue(queueName, true, false, false);
         TopicExchange exchange = new TopicExchange("customer.lifecycle", true, false);
@@ -81,7 +83,7 @@ class CustomerMessagingIntegrationTest {
         Map<String, Object> request = Map.of(
                 "firstName", "Taylor",
                 "lastName", "Jordan",
-                "gender", "UNSPECIFIED",
+                "gender", "NO_ESPECIFICADO",
                 "age", 31,
                 "idNumber", "IT-123456",
                 "address", "Integration Street",
@@ -95,6 +97,8 @@ class CustomerMessagingIntegrationTest {
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.CREATED);
         assertThat(response.getBody()).isNotNull();
         assertThat(response.getBody().customerId()).isNotNull();
+        assertThat(response.getBody().gender().getValue()).isEqualTo("NO_ESPECIFICADO");
+        assertThat(response.getBody().status().getValue()).isEqualTo("ACTIVO");
         assertThat(jdbcTemplate.queryForObject(
                 "SELECT COUNT(*) FROM customer_data.person WHERE id_number = ?",
                 Integer.class,

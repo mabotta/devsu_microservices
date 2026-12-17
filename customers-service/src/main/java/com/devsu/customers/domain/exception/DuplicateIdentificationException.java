@@ -3,6 +3,6 @@ package com.devsu.customers.domain.exception;
 public class DuplicateIdentificationException extends RuntimeException {
 
     public DuplicateIdentificationException(String idNumber) {
-        super("A person with identification number %s already exists.".formatted(idNumber));
+        super("Ya existe una persona con el número de identificación %s.".formatted(idNumber));
     }
 }

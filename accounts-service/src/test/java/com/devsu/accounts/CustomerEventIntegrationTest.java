@@ -35,7 +35,8 @@ import java.time.Duration;
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class CustomerEventIntegrationTest {
     @Container
-    static final PostgreSQLContainer<?> POSTGRES = new PostgreSQLContainer<>("postgres:18.4");
+    static final PostgreSQLContainer<?> POSTGRES = new PostgreSQLContainer<>("postgres:18.4")
+            .withCommand("postgres", "-c", "timezone=UTC", "-c", "log_timezone=UTC");
     @Container
     static final RabbitMQContainer RABBIT = new RabbitMQContainer("rabbitmq:4-management-alpine")
             .withAdminUser("service")
@@ -65,6 +66,7 @@ class CustomerEventIntegrationTest {
 
     @Test
     void consumesCustomerEventCreatesAccountAndGeneratesStatement() throws Exception {
+        assertThat(jdbcTemplate.queryForObject("SHOW TimeZone", String.class)).isEqualTo("UTC");
         UUID customerId = UUID.randomUUID();
         String event = objectMapper.writeValueAsString(Map.of(
                 "eventId", UUID.randomUUID(),
@@ -92,7 +94,7 @@ class CustomerEventIntegrationTest {
                 "http://localhost:" + port + "/api/v1/accounts",
                 new HttpEntity<>(Map.of(
                         "accountNumber", "INT-585545",
-                        "accountType", "CHECKING",
+                        "accountType", "CORRIENTE",
                         "initialBalance", 1000.00,
                         "customerId", customerId), headers),
                 JsonNode.class);

@@ -15,7 +15,7 @@ Feature: Cuentas y movimientos
     And request { accountId: '#(accountId)', amount: 10.00, idempotencyKey: '#(idempotencyKey)' }
     When method post
     Then status 201
-    And match response.transactionType == 'DEPOSIT'
+    And match response.transactionType == 'DEPOSITO'
     * def transactionId = response.transactionId
     Given path 'api/v1/transactions', transactionId
     When method get

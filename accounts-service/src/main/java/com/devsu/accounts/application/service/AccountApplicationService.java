@@ -33,7 +33,7 @@ public class AccountApplicationService {
                 .filter(reference -> reference.active())
                 .orElseThrow(() -> new CustomerReferenceNotAvailableException(command.customerId()));
         if (accountRepository.findByAccountNumber(command.accountNumber()).isPresent()) {
-            throw new AccountConflictException("Account number is already in use.");
+            throw new AccountConflictException("El número de cuenta ya está en uso.");
         }
         BankAccount account = new BankAccount(
                 UUID.randomUUID(), command.accountNumber(), command.accountType(),

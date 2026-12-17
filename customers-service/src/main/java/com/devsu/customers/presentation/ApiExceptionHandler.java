@@ -26,15 +26,15 @@ public class ApiExceptionHandler {
 
     @ExceptionHandler(CustomerNotFoundException.class)
     public ResponseEntity<ProblemDetail> handleNotFound(CustomerNotFoundException exception) {
-        return problem(HttpStatus.NOT_FOUND, "Customer not found", exception.getMessage(), "CUSTOMER_NOT_FOUND");
+        return problem(HttpStatus.NOT_FOUND, "Cliente no encontrado", exception.getMessage(), "CUSTOMER_NOT_FOUND");
     }
 
     @ExceptionHandler({DuplicateIdentificationException.class, DataIntegrityViolationException.class})
     public ResponseEntity<ProblemDetail> handleConflict(Exception exception) {
         String detail = exception instanceof DuplicateIdentificationException
                 ? exception.getMessage()
-                : "A customer with the supplied unique value already exists.";
-        return problem(HttpStatus.CONFLICT, "Customer conflict", detail, "CUSTOMER_CONFLICT");
+                : "Ya existe un cliente con ese valor único.";
+        return problem(HttpStatus.CONFLICT, "Conflicto de cliente", detail, "CUSTOMER_CONFLICT");
     }
 
     @ExceptionHandler({IllegalArgumentException.class, MethodArgumentNotValidException.class,
@@ -48,9 +48,9 @@ public class ApiExceptionHandler {
         } else if (exception instanceof IllegalArgumentException) {
             errors.put("request", exception.getMessage());
         }
-        ProblemDetail detail = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "The request is invalid.");
+        ProblemDetail detail = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "La solicitud no es válida.");
         detail.setType(URI.create("about:blank"));
-        detail.setTitle("Bad request");
+        detail.setTitle("Solicitud incorrecta");
         detail.setProperty("code", "VALIDATION_ERROR");
         detail.setProperty("timestamp", Instant.now());
         if (!errors.isEmpty()) {
@@ -64,8 +64,8 @@ public class ApiExceptionHandler {
         LOGGER.error("Unexpected error while processing customer request", exception);
         return problem(
                 HttpStatus.INTERNAL_SERVER_ERROR,
-                "Internal server error",
-                "An unexpected error occurred.",
+                "Error interno del servidor",
+                "Ocurrió un error inesperado.",
                 "INTERNAL_ERROR");
     }
 

@@ -9,19 +9,19 @@ public final class AccountExceptions {
 
     public static class AccountNotFoundException extends RuntimeException {
         public AccountNotFoundException(UUID accountId) {
-            super("Account %s was not found.".formatted(accountId));
+            super("No se encontró la cuenta %s.".formatted(accountId));
         }
     }
 
     public static class TransactionNotFoundException extends RuntimeException {
         public TransactionNotFoundException(UUID transactionId) {
-            super("Transaction %s was not found.".formatted(transactionId));
+            super("No se encontró la transacción %s.".formatted(transactionId));
         }
     }
 
     public static class CustomerReferenceNotAvailableException extends RuntimeException {
         public CustomerReferenceNotAvailableException(UUID customerId) {
-            super("Customer %s is not available in the local customer reference.".formatted(customerId));
+            super("El cliente %s no está disponible en la referencia local de clientes.".formatted(customerId));
         }
     }
 

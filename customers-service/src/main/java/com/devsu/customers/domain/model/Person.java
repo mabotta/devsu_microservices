@@ -26,7 +26,7 @@ public class Person {
             String idNumber,
             String address,
             String phoneNumber) {
-        this.id = Objects.requireNonNull(id, "Person ID is required.");
+        this.id = Objects.requireNonNull(id, "Se requiere el identificador de la persona.");
         applyDetails(firstName, lastName, gender, age, idNumber, address, phoneNumber);
     }
 
@@ -49,25 +49,25 @@ public class Person {
             String idNumber,
             String address,
             String phoneNumber) {
-        this.firstName = requireText(firstName, "First name");
-        this.lastName = requireText(lastName, "Last name");
-        this.gender = Objects.requireNonNull(gender, "Gender is required.");
+        this.firstName = requireText(firstName, "El nombre");
+        this.lastName = requireText(lastName, "El apellido");
+        this.gender = Objects.requireNonNull(gender, "Se requiere el género.");
         if (age < 18 || age > 120) {
-            throw new IllegalArgumentException("Age must be between 18 and 120.");
+            throw new IllegalArgumentException("La edad debe estar entre 18 y 120 años.");
         }
-        String normalizedIdNumber = requireText(idNumber, "Identification number");
+        String normalizedIdNumber = requireText(idNumber, "El número de identificación");
         if (!IDENTIFICATION_PATTERN.matcher(normalizedIdNumber).matches()) {
-            throw new IllegalArgumentException("Identification number must contain 5 to 32 letters, digits or hyphens.");
+            throw new IllegalArgumentException("El número de identificación debe contener de 5 a 32 letras, dígitos o guiones.");
         }
         this.age = age;
         this.idNumber = normalizedIdNumber;
-        this.address = requireText(address, "Address");
-        this.phoneNumber = requireText(phoneNumber, "Phone number");
+        this.address = requireText(address, "La dirección");
+        this.phoneNumber = requireText(phoneNumber, "El número de teléfono");
     }
 
     private static String requireText(String value, String fieldName) {
         if (value == null || value.isBlank()) {
-            throw new IllegalArgumentException(fieldName + " is required.");
+            throw new IllegalArgumentException(fieldName + " es obligatorio.");
         }
         return value.trim();
     }

@@ -28,24 +28,24 @@ public class ApiExceptionHandler {
 
     @ExceptionHandler({AccountNotFoundException.class, TransactionNotFoundException.class})
     public ResponseEntity<ProblemDetail> handleNotFound(RuntimeException exception) {
-        return problem(HttpStatus.NOT_FOUND, "Resource not found", exception.getMessage(), "RESOURCE_NOT_FOUND");
+        return problem(HttpStatus.NOT_FOUND, "Recurso no encontrado", exception.getMessage(), "RESOURCE_NOT_FOUND");
     }
 
     @ExceptionHandler(InsufficientFundsException.class)
     public ResponseEntity<ProblemDetail> handleInsufficientFunds(InsufficientFundsException exception) {
-        return problem(HttpStatus.CONFLICT, "Insufficient funds", exception.getMessage(), "INSUFFICIENT_FUNDS");
+        return problem(HttpStatus.CONFLICT, "Fondos insuficientes", exception.getMessage(), "INSUFFICIENT_FUNDS");
     }
 
     @ExceptionHandler({AccountConflictException.class, CustomerReferenceNotAvailableException.class,
             DataIntegrityViolationException.class})
     public ResponseEntity<ProblemDetail> handleConflict(Exception exception) {
         String detail = exception instanceof DataIntegrityViolationException
-                ? "The request conflicts with an existing resource."
+                ? "La solicitud entra en conflicto con un recurso existente."
                 : exception.getMessage();
         String code = exception instanceof CustomerReferenceNotAvailableException
                 ? "CUSTOMER_NOT_AVAILABLE"
                 : "RESOURCE_CONFLICT";
-        return problem(HttpStatus.CONFLICT, "Resource conflict", detail, code);
+        return problem(HttpStatus.CONFLICT, "Conflicto de recursos", detail, code);
     }
 
     @ExceptionHandler({IllegalArgumentException.class, MethodArgumentNotValidException.class,
@@ -59,9 +59,9 @@ public class ApiExceptionHandler {
         } else if (exception instanceof IllegalArgumentException) {
             errors.put("request", exception.getMessage());
         }
-        ProblemDetail detail = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "The request is invalid.");
+        ProblemDetail detail = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "La solicitud no es válida.");
         detail.setType(URI.create("about:blank"));
-        detail.setTitle("Bad request");
+        detail.setTitle("Solicitud incorrecta");
         detail.setProperty("code", "VALIDATION_ERROR");
         detail.setProperty("timestamp", Instant.now());
         if (!errors.isEmpty()) {
@@ -75,8 +75,8 @@ public class ApiExceptionHandler {
         LOGGER.error("Unexpected error while processing account request", exception);
         return problem(
                 HttpStatus.INTERNAL_SERVER_ERROR,
-                "Internal server error",
-                "An unexpected error occurred.",
+                "Error interno del servidor",
+                "Ocurrió un error inesperado.",
                 "INTERNAL_ERROR");
     }
 

@@ -11,7 +11,7 @@ Feature: Administración de clientes
       {
         "firstName": "Karate",
         "lastName": "Customer",
-        "gender": "UNSPECIFIED",
+        "gender": "NO_ESPECIFICADO",
         "age": 28,
         "idNumber": "#(uniqueId)",
         "address": "Test Street",
@@ -21,7 +21,8 @@ Feature: Administración de clientes
       """
     When method post
     Then status 201
-    And match response.status == 'ACTIVE'
+    And match response.gender == 'NO_ESPECIFICADO'
+    And match response.status == 'ACTIVO'
     And match response.password == '#notpresent'
     * def customerId = response.customerId
     Given path 'api/v1/customers', customerId

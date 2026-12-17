@@ -11,8 +11,8 @@ public class OpenApiConfiguration {
     @Bean
     OpenAPI customersOpenApi() {
         return new OpenAPI().info(new Info()
-                .title("Customers Service API")
+                .title("API del servicio de clientes")
                 .version("v1")
-                .description("REST API for managing people and customers."));
+                .description("API REST para administrar personas y clientes."));
     }
 }

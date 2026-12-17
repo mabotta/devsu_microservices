@@ -9,11 +9,18 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 public record UpdateCustomerRequest(
-        @NotBlank @Size(max = 100) String firstName,
-        @NotBlank @Size(max = 100) String lastName,
-        @NotNull Gender gender,
-        @Min(18) @Max(120) int age,
-        @NotBlank @Pattern(regexp = "[A-Za-z0-9-]{5,32}") String idNumber,
-        @NotBlank @Size(max = 300) String address,
-        @NotBlank @Size(max = 30) String phoneNumber) {
+        @NotBlank(message = "El nombre es obligatorio.")
+        @Size(max = 100, message = "El nombre no puede superar los 100 caracteres.") String firstName,
+        @NotBlank(message = "El apellido es obligatorio.")
+        @Size(max = 100, message = "El apellido no puede superar los 100 caracteres.") String lastName,
+        @NotNull(message = "El género es obligatorio.") Gender gender,
+        @Min(value = 18, message = "La edad mínima es de 18 años.")
+        @Max(value = 120, message = "La edad máxima es de 120 años.") int age,
+        @NotBlank(message = "El número de identificación es obligatorio.")
+        @Pattern(regexp = "[A-Za-z0-9-]{5,32}", message = "El número de identificación debe tener de 5 a 32 letras, dígitos o guiones.")
+        String idNumber,
+        @NotBlank(message = "La dirección es obligatoria.")
+        @Size(max = 300, message = "La dirección no puede superar los 300 caracteres.") String address,
+        @NotBlank(message = "El número de teléfono es obligatorio.")
+        @Size(max = 30, message = "El número de teléfono no puede superar los 30 caracteres.") String phoneNumber) {
 }

@@ -10,8 +10,8 @@ public class OpenApiConfiguration {
     @Bean
     OpenAPI accountsOpenApi() {
         return new OpenAPI().info(new Info()
-                .title("Accounts Service API")
+                .title("API del servicio de cuentas")
                 .version("v1")
-                .description("REST API for accounts, financial transactions and statements."));
+                .description("API REST para cuentas, transacciones financieras y estados de cuenta."));
     }
 }

@@ -1,7 +1,9 @@
 services:
   postgres:
     image: postgres:18.4
+    command: ["postgres", "-c", "timezone=UTC", "-c", "log_timezone=UTC"]
     environment:
+      TZ: UTC
       POSTGRES_DB: ${POSTGRES_BOOTSTRAP_DATABASE:?Set POSTGRES_BOOTSTRAP_DATABASE}
       POSTGRES_USER: ${POSTGRES_BOOTSTRAP_USERNAME:?Set POSTGRES_BOOTSTRAP_USERNAME}
       POSTGRES_PASSWORD: ${POSTGRES_BOOTSTRAP_PASSWORD:?Set POSTGRES_BOOTSTRAP_PASSWORD}

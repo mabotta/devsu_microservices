@@ -34,7 +34,7 @@ public class StatementApplicationService {
     @Transactional(readOnly = true)
     public AccountStatement generate(UUID customerId, LocalDate startDate, LocalDate endDate, Pageable pageable) {
         if (startDate.isAfter(endDate)) {
-            throw new IllegalArgumentException("Start date must be before or equal to end date.");
+            throw new IllegalArgumentException("La fecha de inicio debe ser anterior o igual a la fecha de fin.");
         }
         CustomerReference customer = customerReferenceRepository.findById(customerId)
                 .orElseThrow(() -> new CustomerReferenceNotAvailableException(customerId));

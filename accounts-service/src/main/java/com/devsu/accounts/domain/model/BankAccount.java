@@ -22,18 +22,18 @@ public class BankAccount {
             AccountStatus status,
             UUID customerId) {
         if (id == null || customerId == null) {
-            throw new IllegalArgumentException("Account and customer IDs are required.");
+            throw new IllegalArgumentException("Se requieren los identificadores de la cuenta y del cliente.");
         }
         if (accountNumber == null || !accountNumber.matches("[A-Za-z0-9-]{1,34}")) {
-            throw new IllegalArgumentException("Account number must contain 1 to 34 letters, digits or hyphens.");
+            throw new IllegalArgumentException("El número de cuenta debe contener de 1 a 34 letras, dígitos o guiones.");
         }
-        validateMoney(initialBalance, "Initial balance");
-        validateMoney(currentBalance, "Current balance");
+        validateMoney(initialBalance, "El saldo inicial");
+        validateMoney(currentBalance, "El saldo actual");
         if (initialBalance.signum() < 0 || currentBalance.signum() < 0) {
-            throw new IllegalArgumentException("Account balances cannot be negative.");
+            throw new IllegalArgumentException("Los saldos de la cuenta no pueden ser negativos.");
         }
         if (accountType == null || status == null) {
-            throw new IllegalArgumentException("Account type and status are required.");
+            throw new IllegalArgumentException("Se requieren el tipo y el estado de la cuenta.");
         }
         this.id = id;
         this.accountNumber = accountNumber;
@@ -46,22 +46,22 @@ public class BankAccount {
 
     public void updateType(AccountType accountType) {
         if (accountType == null) {
-            throw new IllegalArgumentException("Account type is required.");
+            throw new IllegalArgumentException("Se requiere el tipo de cuenta.");
         }
         this.accountType = accountType;
     }
 
     public void changeStatus(AccountStatus status) {
         if (status == null) {
-            throw new IllegalArgumentException("Account status is required.");
+            throw new IllegalArgumentException("Se requiere el estado de la cuenta.");
         }
         this.status = status;
     }
 
     public void applyAmount(BigDecimal amount) {
-        validateMoney(amount, "Transaction amount");
+        validateMoney(amount, "El monto de la transacción");
         if (amount.signum() == 0) {
-            throw new IllegalArgumentException("Transaction amount cannot be zero.");
+            throw new IllegalArgumentException("El monto de la transacción no puede ser cero.");
         }
         BigDecimal updatedBalance = currentBalance.add(amount);
         if (updatedBalance.signum() < 0) {
@@ -72,7 +72,7 @@ public class BankAccount {
 
     private static void validateMoney(BigDecimal value, String fieldName) {
         if (value == null || value.scale() > 2 || value.precision() > 19) {
-            throw new IllegalArgumentException(fieldName + " must have at most 2 decimal places and 19 digits.");
+            throw new IllegalArgumentException(fieldName + " debe tener como máximo 2 decimales y 19 dígitos.");
         }
     }
 

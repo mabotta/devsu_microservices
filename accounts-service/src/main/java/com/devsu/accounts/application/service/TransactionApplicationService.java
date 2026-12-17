@@ -47,10 +47,10 @@ public class TransactionApplicationService {
                     && existing.amount().compareTo(command.amount()) == 0) {
                 return existing;
             }
-            throw new AccountConflictException("Idempotency key was already used for a different transaction.");
+            throw new AccountConflictException("La clave de idempotencia ya se utilizó para otra transacción.");
         }
         if (account.getStatus() != AccountStatus.ACTIVE) {
-            throw new AccountConflictException("Transactions are not allowed on inactive accounts.");
+            throw new AccountConflictException("No se permiten transacciones en cuentas inactivas.");
         }
         account.applyAmount(command.amount());
         accountRepository.save(account);
@@ -82,10 +82,10 @@ public class TransactionApplicationService {
             LocalDate endDate,
             Pageable pageable) {
         if ((startDate == null) != (endDate == null)) {
-            throw new IllegalArgumentException("Start date and end date must be provided together.");
+            throw new IllegalArgumentException("Las fechas de inicio y fin deben proporcionarse juntas.");
         }
         if (startDate != null && startDate.isAfter(endDate)) {
-            throw new IllegalArgumentException("Start date must be before or equal to end date.");
+            throw new IllegalArgumentException("La fecha de inicio debe ser anterior o igual a la fecha de fin.");
         }
         List<UUID> accountIds = null;
         if (customerId != null) {
